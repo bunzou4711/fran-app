@@ -241,6 +241,14 @@
       .announce ul { margin: 0 0 8px; padding-left: 1.3em; }
       .announce li { margin: 3px 0; font-size: 14.5px; }
       .announce + .announce { margin-top: 14px; }
+      .replies { margin-top: 14px; border-top: 1px dashed #4a3d1e; padding-top: 12px; }
+      .replies .r-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--gold); margin: 0 0 8px; }
+      .reply { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+      .reply + .reply { margin-top: 8px; }
+      .reply .r-head { font-size: 12.5px; color: var(--muted); margin: 0 0 4px; }
+      .reply .r-head b { color: var(--ink); }
+      .reply p { margin: 0; font-size: 14px; }
+      .reply.done { border-color: #2c4a3a; }
       .board-note { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.7; }
       .board-note b { color: var(--ink); }
 
@@ -415,11 +423,16 @@
 
       <!-- ===== 告知板 ===== -->
       <h2>告知板<span class="sub">仕事の依頼と全メンバー向けのお知らせ</span></h2>
-      <p class="board-note">仕事の依頼は、この<b>告知板</b>に貼ります。各メンバーはページを見て、<b>自分の宛の依頼</b>を確認してください。依頼は統括（ゴリ）がここに貼り、確認の返事は統括が引き取って記録します。</p>
+      <p class="board-note">仕事の依頼はこの<b>告知板</b>に貼ります。各メンバーはページを見て<b>自分の宛の依頼</b>を確認してください。メンバーからの返信・完了報告も、統括（ゴリ）がこの板の各依頼の下に載せます。板を見れば、依頼と返信の両方が分かります。</p>
       <div class="announce" role="note" aria-label="全メンバーへの通達（出来たら報告）">
         <p class="a-label">2026年12月5日 ・ 宛先：全メンバー ・ 統括（ゴリ）より</p>
         <h3>通達（統括・ゴリから全メンバーへ）</h3>
         <p>依頼を受けた仕事が出来たら、必ず「出来た」と報告すること。これは毎回の決まりです。報告がないと社長に伝わりません。仕事を受けたら、まず確認済みの返事をし、出来たら出来た報告をしてください。</p>
+      </div>
+      <div class="announce" role="note" aria-label="全メンバーへの通達（やり取りは告知板で完結）">
+        <p class="a-label">2026年12月5日 ・ 宛先：全メンバー ・ 統括（ゴリ）より</p>
+        <h3>通達（統括・ゴリから全メンバーへ）</h3>
+        <p>やり取りは告知板で完結させます。依頼の内容は板に全部書いてあります。途中の相談で社長を介さないでください。返信や成果物は、出来た時点で社長に渡してください。ゴリが告知板の各依頼の下に記録します。板を見れば、依頼・返信・経過の全部が分かります。</p>
       </div>
       <div class="announce" role="note" aria-label="デザイン部門への指示（Canva使用）">
         <p class="a-label">2026年12月5日 ・ 宛先：デザイン部門（ジミー・チャイ）・ 統括（ゴリ）より</p>
@@ -456,6 +469,17 @@
           <li>どの部分を高く盛るか、低いままにするかも絵で示してください</li>
         </ul>
         <p class="muted">よろしくお願いします。</p>
+        <div class="replies" aria-label="返信・経過">
+          <p class="r-label">返信・経過</p>
+          <div class="reply">
+            <p class="r-head">2026年12月5日 ・ <b>ジミー</b>（設計担当役員）より</p>
+            <p>肉盛り設計図を提出しました。高低差（土台0.8mmから）：お尻+1.0mm／背中・肩+1.8mm／後頭部・腕+2.5mm／両手・肘+3.2mm。毛並みなし・輪郭切り抜き土台・裏面フラット・亀甲紋とbunzou刻印あり。</p>
+          </div>
+          <div class="reply done">
+            <p class="r-head">2026年12月5日 ・ <b>統括（ゴリ）</b>より</p>
+            <p>受理しました。製造部で作り直し、一回り小さい27mm版の印刷データを作成し、社長へ送付済みです。この依頼は完了です。</p>
+          </div>
+        </div>
       </div>
       <div class="announce" role="note" aria-label="文章部についての告知">
         <p class="a-label">2026年12月5日 ・ 社長決裁</p>
