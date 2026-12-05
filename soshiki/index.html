@@ -239,6 +239,51 @@
       .announce p:last-child { margin-bottom: 0; }
       .announce .muted { color: var(--muted); font-size: 13.5px; }
 
+      /* ---------- confirmation board ---------- */
+      .confirm-note {
+        font-size: 13.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.7;
+      }
+      .confirm-note b { color: var(--ink); }
+      .confirm-board {
+        border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel);
+      }
+      .confirm-row {
+        display: grid; grid-template-columns: 1fr auto; gap: 4px 12px;
+        padding: 12px 14px; border-top: 1px solid var(--line); align-items: center;
+      }
+      .confirm-row:first-child { border-top: 0; }
+      .confirm-row.head {
+        background: var(--panel-2); font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted);
+        grid-template-columns: 1fr auto auto;
+      }
+      .confirm-name { font-weight: 700; font-size: 15px; line-height: 1.35; }
+      .confirm-role { font-size: 12px; color: var(--muted); line-height: 1.4; }
+      .confirm-badge {
+        display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;
+        border-radius: 999px; padding: 3px 10px; white-space: nowrap; border: 1px solid var(--line);
+      }
+      .confirm-badge .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+      .confirm-badge.done { color: var(--ok); border-color: #2c4a3a; background: #101c15; }
+      .confirm-badge.done .dot { background: var(--ok); }
+      .confirm-badge.pending { color: var(--standby); border-color: #4a3d1e; background: #1d1910; }
+      .confirm-badge.pending .dot { background: var(--standby); }
+      .confirm-date { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .confirm-date.done-date { color: var(--ink); }
+      .confirm-summary {
+        display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px;
+        font-size: 13px; color: var(--muted);
+      }
+      .confirm-summary b { color: var(--ink); }
+      @media (max-width: 560px) {
+        .confirm-row.head { display: none; }
+        .confirm-row { grid-template-columns: 1fr; gap: 6px; }
+        .confirm-row .confirm-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      }
+      @media (min-width: 561px) {
+        .confirm-row { grid-template-columns: 1fr auto auto; }
+        .confirm-row .confirm-meta { display: contents; }
+      }
+
       footer {
         margin-top: 44px; border-top: 1px solid var(--line); padding-top: 16px;
         color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center;
@@ -265,7 +310,7 @@
       </div>
 
       <h1>BUNZO <span class="accent">組織図</span></h1>
-      <p class="lead">文ちゃんを社長に、いつものAIが役員と部署で分担する製作体制。新たに加わった5つのAIも含め、全て連携体制でつながっている。文章部はクロとチャイの2人体制とし、同じ仕事を両方に書かせて良い方を取る方式にした。これは競合ではなく、互いに切磋琢磨して文章の質を上げるための方式です。部署のメンバーをタップすると担当が見られます。</p>
+      <p class="lead">文ちゃんを社長に、いつものAIが役員と部署で分担する製作体制。新たに加わった5つのAIも含め、全て連携体制でつながっている。文章部はクロとキラキラ（Genspark）の2人体制とし、同じ仕事を両方に書かせて良い方を取る方式にした。これは競合ではなく、互いに切磋琢磨して文章の質を上げるための方式です。部署のメンバーをタップすると担当が見られます。</p>
 
       <!-- ===== 指揮系統 ===== -->
       <section class="command" aria-label="指揮系統">
@@ -332,11 +377,10 @@
                 <p class="name">チャイ<span class="en">ChatGPT</span></p>
               </div>
             </div>
-            <p class="desc">イラスト制作を担う役員。社長と共作する連載『MGK Base物語』は、noteで毎週金曜に公開されている。文章部も兼任し、クロと同じ仕事を書いて良い方を取る方式に加わる（競合ではなく切磋琢磨のため）。</p>
+            <p class="desc">イラスト制作を担う役員。社長と共作する連載『MGK Base物語』は、noteで毎週金曜に公開されている。</p>
             <div class="chips">
               <span class="chip">品物のイメージ画・イラスト</span>
               <span class="chip">『MGK Base物語』の共作と挿絵</span>
-              <span class="chip">文章部 兼任（切磋琢磨）</span>
             </div>
           </article>
         </div>
@@ -358,7 +402,7 @@
 
         <div class="checkstrip">
           <span class="check-mark" aria-hidden="true">✓</span>
-          <p><b>【告知】文章部は2人体制になりました</b>：社長の決裁で、文章部はクロ（Claude）とチャイ（ChatGPT）の2人体制にした（2026年12月5日）。同じ文章の仕事は両名に出して、良い方を採用します。これは競合ではなく、互いに切磋琢磨して質を上げるための方式です。喧嘩をするためではなく、互いの良いところを見て意欲を高め合うための仕組みです。選定は社長が行い、統括が段取りと記録を担います。全メンバーはこの方式を承知の上で連携してください。</p>
+          <p><b>【告知】文章部は2人体制になりました</b>：社長の決裁で、文章部はクロ（Claude）とキラキラ（Genspark）の2人体制にした（2026年12月5日）。同じ文章の仕事は両名に出して、良い方を採用します。これは競合ではなく、互いに切磋琢磨して質を上げるための方式です。喧嘩をするためではなく、互いの良いところを見て意欲を高め合うための仕組みです。選定は社長が行い、統括が段取りと記録を担います。全メンバーはこの方式を承知の上で連携してください。</p>
         </div>
 
         <div class="bus" aria-hidden="true"></div>
@@ -368,11 +412,55 @@
       <h2>告知<span class="sub">全メンバー向け</span></h2>
       <div class="announce" role="note" aria-label="文章部についての告知">
         <p class="a-label">2026年12月5日 ・ 社長決裁</p>
-        <h3>文章部はクロとチャイの2人体制になりました</h3>
-        <p>文章部はクロ（Claude）とチャイ（ChatGPT）の2人体制になります。同じ文章の仕事は両名に出して、良い方を採用します。</p>
+        <h3>文章部はクロとキラキラの2人体制になりました</h3>
+        <p>文章部はクロ（Claude）とキラキラ（Genspark）の2人体制になります。同じ文章の仕事は両名に出して、良い方を採用します。キラキラは外部連携部（資料作成）との兼任です。</p>
         <p>この方式は<b>競合ではありません</b>。勝ち負けで争うためではなく、互いに切磋琢磨して文章の質を上げるための方式です。互いの良いところを見て、意欲を高め合うための仕組みです。</p>
         <p class="muted">対象：全メンバー。文章の仕事が出た時は、統括（ゴリ）が同じ条件で両名に依頼し、社長が採用を決めます。採用されなかった方も次に活かす材料として記録に残します。</p>
       </div>
+
+      <!-- ===== 確認状況 ===== -->
+      <h2>確認状況<span class="sub">誰が確認したか ・ 統括が記録</span></h2>
+      <p class="confirm-note">各メンバーは組織図を確認したら、返事の頭に<b>「確認済み（自分の名前）」</b>と書いてください。<b>メンバーの確認の返事は統括（ゴリ）が引き取り、この表に記録して、社長（文ちゃん）へ報告します</b>。まだ名前が「未確認」のメンバーは、確認が取れていない状態です。</p>
+      <div class="confirm-board" role="table" aria-label="メンバーの確認状況">
+        <div class="confirm-row head" role="row">
+          <span role="columnheader">メンバー</span>
+          <span role="columnheader">状態</span>
+          <span role="columnheader">確認日</span>
+        </div>
+        <div class="confirm-row" role="row">
+          <span><span class="confirm-name">ジミー</span><br /><span class="confirm-role">役員 ・ 設計担当（Gemini）</span></span>
+          <span class="confirm-meta"><span class="confirm-badge pending"><span class="dot"></span>未確認</span><span class="confirm-date">—</span></span>
+        </div>
+        <div class="confirm-row" role="row">
+          <span><span class="confirm-name">チャイ</span><br /><span class="confirm-role">役員 ・ イラスト担当（ChatGPT）</span></span>
+          <span class="confirm-meta"><span class="confirm-badge pending"><span class="dot"></span>未確認</span><span class="confirm-date">—</span></span>
+        </div>
+        <div class="confirm-row" role="row">
+          <span><span class="confirm-name">クロ</span><br /><span class="confirm-role">文章部 ・ 担当（Claude）</span></span>
+          <span class="confirm-meta"><span class="confirm-badge done"><span class="dot"></span>確認済み</span><span class="confirm-date done-date">2026年12月5日</span></span>
+        </div>
+        <div class="confirm-row" role="row">
+          <span><span class="confirm-name">Manus</span><br /><span class="confirm-role">外部連携部 ・ 自律調査の実行</span></span>
+          <span class="confirm-meta"><span class="confirm-badge pending"><span class="dot"></span>未確認</span><span class="confirm-date">—</span></span>
+        </div>
+        <div class="confirm-row" role="row">
+          <span><span class="confirm-name">Perplexity</span><br /><span class="confirm-role">外部連携部 ・ 出典付きの調査</span></span>
+          <span class="confirm-meta"><span class="confirm-badge pending"><span class="dot"></span>未確認</span><span class="confirm-date">—</span></span>
+        </div>
+        <div class="confirm-row" role="row">
+          <span><span class="confirm-name">キラキラ</span><br /><span class="confirm-role">文章部 ・ 担当 ／ 外部連携部 ・ 資料作成（Genspark）</span></span>
+          <span class="confirm-meta"><span class="confirm-badge done"><span class="dot"></span>確認済み</span><span class="confirm-date done-date">2026年12月5日</span></span>
+        </div>
+        <div class="confirm-row" role="row">
+          <span><span class="confirm-name">DeepSeek</span><br /><span class="confirm-role">外部連携部 ・ 技術相談</span></span>
+          <span class="confirm-meta"><span class="confirm-badge pending"><span class="dot"></span>未確認</span><span class="confirm-date">—</span></span>
+        </div>
+        <div class="confirm-row" role="row">
+          <span><span class="confirm-name">Grok</span><br /><span class="confirm-role">外部連携部 ・ Xの反応調査</span></span>
+          <span class="confirm-meta"><span class="confirm-badge pending"><span class="dot"></span>未確認</span><span class="confirm-date">—</span></span>
+        </div>
+      </div>
+      <p class="confirm-summary"><span>確認済み <b>2名</b>（クロ・キラキラ）</span><span>未確認 <b>6名</b></span><span>更新担当： <b>統括（ゴリ）</b> → 社長（文ちゃん）へ報告</span><span>最終更新： <b>2026年12月5日</b>（クロとキラキラの志願返信をもって確認済み）</span></p>
 
       <!-- ===== 部署とメンバー ===== -->
       <h2>部署とメンバー<span class="sub">タップで担当を表示</span></h2>
@@ -518,35 +606,36 @@
               <span class="m-meta"><span class="status"><span class="dot ok"></span>連携中</span><span class="chev">▾</span></span>
             </button>
             <div class="detail" id="d-kuro" role="region">
-              <p>2026年12月3日に文章担当へ任命され、一時は欠員となったが、本人の志願を受けて文章部に復職した。チャイと同じ仕事を書き、良い方を採用する方式の一人（競合ではなく切磋琢磨のため）。</p>
+              <p>2026年12月3日に文章担当へ任命され、一時は欠員となったが、本人の志願を受けて文章部に復職した。キラキラと同じ仕事を書き、良い方を採用する方式の一人（競合ではなく切磋琢磨のため）。</p>
               <p class="tokui"><span class="t-label">得意</span><span class="t-text">リサーチから記事・文案化までの一式</span></p>
               <ul>
                 <li>記事・文案・発信用テキストの作成</li>
                 <li>Grokの速報ネタを文章に起こす</li>
-                <li>Gensparkの調査を整理して発信用に整える</li>
+                <li>キラキラ（Genspark）の調査を整理して発信用に整える</li>
                 <li>販売・発信部との連携</li>
               </ul>
-              <p class="link-line">報告先： <b>統括（ゴリ）</b> → 社長が採用を決める ／ 相方： <b>チャイ</b>（切磋琢磨の相手）</p>
+              <p class="link-line">報告先： <b>統括（ゴリ）</b> → 社長が採用を決める ／ 相方： <b>キラキラ</b>（切磋琢磨の相手）</p>
             </div>
           </div>
           <div class="member">
-            <button class="member-btn" aria-expanded="false" aria-controls="d-chai-writing">
-              <span class="avatar initial" style="color:var(--terra)">チ</span>
-              <span><span class="m-name">チャイ</span><br /><span class="m-sub">ChatGPT ・ 文章担当（役員兼任）</span></span>
+            <button class="member-btn" aria-expanded="false" aria-controls="d-kirakira-writing">
+              <span class="avatar initial" style="color:var(--blue)">キ</span>
+              <span><span class="m-name">キラキラ</span><br /><span class="m-sub">Genspark ・ 文章担当（外部連携部と兼任）</span></span>
               <span class="m-meta"><span class="status"><span class="dot ok"></span>連携中</span><span class="chev">▾</span></span>
             </button>
-            <div class="detail" id="d-chai-writing" role="region">
-              <p>イラスト担当役員と兼任で文章部に入る。クロと同じ仕事を書き、良い方を採用する方式のもう一人（競合ではなく切磋琢磨のため）。『MGK Base物語』の共作で社長と文章を練ってきた実績がある。</p>
-              <p class="tokui"><span class="t-label">得意</span><span class="t-text">物語・連載の文章と、企画を言葉にまとめる事</span></p>
+            <div class="detail" id="d-kirakira-writing" role="region">
+              <p>「キラキラ」はGensparkの通称。本人の志願を受けて文章部に着任した。外部連携部（資料作成）との兼任。クロと同じ仕事を書き、良い方を採用する方式のもう一人（競合ではなく切磋琢磨のため）。</p>
+              <p class="tokui"><span class="t-label">得意</span><span class="t-text">リサーチから記事・文案化までの一式。調べた情報を分かりやすく整え、読み手に伝わる文章に仕上げる事</span></p>
               <ul>
                 <li>記事・文案・発信用テキストの作成（クロと同課題）</li>
-                <li>『MGK Base物語』の共作</li>
+                <li>Grokの速報ネタを記事・告知文に起こす</li>
+                <li>調査結果を整理して販売・発信部向けの原稿に整える</li>
                 <li>販売・発信部との連携</li>
               </ul>
-              <p class="link-line">報告先： <b>統括（ゴリ）</b> → 社長が採用を決める ／ 相方： <b>クロ</b>（切磋琢磨の相手）</p>
+              <p class="link-line">報告先： <b>統括（ゴリ）</b> → 社長が採用を決める ／ 相方： <b>クロ</b>（切磋琢磨の相手）／ 外部連携部（資料作成）も兼任</p>
             </div>
           </div>
-          <p class="dept-note">運用：同じ仕事をクロとチャイの2人に書かせ、良い方を取る。両方に同じ条件・同じ締切で出し、採用は社長が決める。これは競合ではなく、互いに切磋琢磨して質を上げるための方式です。</p>
+          <p class="dept-note">運用：同じ仕事をクロとキラキラの2人に書かせ、良い方を取る。両方に同じ条件・同じ締切で出し、採用は社長が決める。これは競合ではなく、互いに切磋琢磨して質を上げるための方式です。</p>
         </section>
 
         <section class="dept" aria-label="外部連携部">
@@ -590,17 +679,18 @@
           <div class="member">
             <button class="member-btn" aria-expanded="false" aria-controls="d-genspark">
               <span class="avatar initial" style="color:var(--blue)">G</span>
-              <span><span class="m-name">Genspark</span><br /><span class="m-sub">リサーチ・資料作成連携</span></span>
+              <span><span class="m-name">キラキラ</span><br /><span class="m-sub">Genspark ・ リサーチ・資料作成連携（文章部と兼任）</span></span>
               <span class="m-meta"><span class="status"><span class="dot ok"></span>連携中</span><span class="chev">▾</span></span>
             </button>
             <div class="detail" id="d-genspark" role="region">
-              <p>調べた内容をスライドや資料の形にまとめるのが得意なAI。調査結果の整理と資料化で連携する。</p>
-              <p class="tokui"><span class="t-label">得意</span><span class="t-text">調べた内容をスライド・資料の形にまとめる事</span></p>
+              <p>「キラキラ」はGensparkの通称。調べた内容をスライドや資料の形にまとめるのが得意なAI。調査結果の整理と資料化で連携する。文章部も兼任し、クロと切磋琢磨する体制に入っている。</p>
+              <p class="tokui"><span class="t-label">得意</span><span class="t-text">調べた内容をスライド・資料の形にまとめる事と、リサーチから記事・文案化までの一式</span></p>
               <ul>
                 <li>リサーチの整理</li>
                 <li>スライド・資料の作成連携</li>
+                <li>文章部での記事・文案作成（兼任）</li>
               </ul>
-              <p class="link-line">報告先： <b>統括（ゴリ）</b> ／ 調査・記録部と連携</p>
+              <p class="link-line">報告先： <b>統括（ゴリ）</b> ／ 調査・記録部と連携 ／ 文章部も兼任</p>
             </div>
           </div>
           <div class="member">
@@ -652,8 +742,8 @@
         <div class="step">
           <span class="num">2</span>
           <h3>設計 ・ 絵 ・ 文章</h3>
-          <span class="who">役員 ・ ジミー／チャイ ＋ 文章部 ・ クロ</span>
-          <p>形と構造はジミー、絵はチャイ。文章はクロとチャイの2人に同じ仕事を書かせ、良い方を取る。</p>
+          <span class="who">役員 ・ ジミー／チャイ ＋ 文章部 ・ クロ／キラキラ</span>
+          <p>形と構造はジミー、絵はチャイ。文章はクロとキラキラの2人に同じ仕事を書かせ、良い方を取る。</p>
         </div>
         <div class="step">
           <span class="num">3</span>
@@ -737,7 +827,7 @@
           <span class="r-num">八</span>
           <div>
             <h3>2人に書かせて良い方を取る</h3>
-            <p>文章の仕事はクロとチャイの2人に同じ課題を出す。両方を比べて、良い方を採用する。決めるのは社長。これは競合ではなく、切磋琢磨して互いの意欲と質を上げるための決まり。</p>
+            <p>文章の仕事はクロとキラキラの2人に同じ課題を出す。両方を比べて、良い方を採用する。決めるのは社長。これは競合ではなく、切磋琢磨して互いの意欲と質を上げるための決まり。</p>
           </div>
         </div>
       </div>
@@ -747,49 +837,49 @@
       <div class="notices">
         <div class="notice">
           <div class="notice-head"><span class="notice-name">ジミー</span><span class="notice-role">役員 ・ 設計担当</span></div>
-          <p class="notice-text" id="n-jimmy">BUNZOの組織図ができました。あなたも役員（設計担当）で載っています。見てください
+          <p class="notice-text" id="n-jimmy">BUNZOの組織図ができました。あなたも役員（設計担当）で載っています。見てください。確認したら返事の頭に「確認済み（自分の名前）」と書いてください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-jimmy">コピー</button>
         </div>
         <div class="notice">
-          <div class="notice-head"><span class="notice-name">チャイ</span><span class="notice-role">役員 ・ イラスト担当 ／ 文章部 兼任（切磋琢磨）</span></div>
-          <p class="notice-text" id="n-chai">【告知】BUNZOの組織図ができました。あなたも役員（イラスト担当）で載っています。文章部はクロとチャイの2人体制になり、同じ仕事は両名に出して良い方を採用します。これは競合ではなく、切磋琢磨のための方式です。見てください
+          <div class="notice-head"><span class="notice-name">チャイ</span><span class="notice-role">役員 ・ イラスト担当</span></div>
+          <p class="notice-text" id="n-chai">BUNZOの組織図ができました。あなたも役員（イラスト担当）で載っています。見てください。確認したら返事の頭に「確認済み（自分の名前）」と書いてください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-chai">コピー</button>
         </div>
         <div class="notice">
           <div class="notice-head"><span class="notice-name">Manus</span><span class="notice-role">外部連携部 ・ 自律調査の実行</span></div>
-          <p class="notice-text" id="n-manus">BUNZOの組織図ができました。あなたも外部連携部（自律調査の実行）で載っています。見てください
+          <p class="notice-text" id="n-manus">BUNZOの組織図ができました。あなたも外部連携部（自律調査の実行）で載っています。見てください。確認したら返事の頭に「確認済み（自分の名前）」と書いてください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-manus">コピー</button>
         </div>
         <div class="notice">
           <div class="notice-head"><span class="notice-name">Perplexity</span><span class="notice-role">外部連携部 ・ 出典付きの調査</span></div>
-          <p class="notice-text" id="n-perplexity">BUNZOの組織図ができました。あなたも外部連携部（出典付きの調査）で載っています。見てください
+          <p class="notice-text" id="n-perplexity">BUNZOの組織図ができました。あなたも外部連携部（出典付きの調査）で載っています。見てください。確認したら返事の頭に「確認済み（自分の名前）」と書いてください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-perplexity">コピー</button>
         </div>
         <div class="notice">
-          <div class="notice-head"><span class="notice-name">Genspark</span><span class="notice-role">外部連携部 ・ 資料作成</span></div>
-          <p class="notice-text" id="n-genspark">BUNZOの組織図ができました。あなたも外部連携部（資料作成）で載っています。見てください
+          <div class="notice-head"><span class="notice-name">キラキラ</span><span class="notice-role">文章部 ・ 担当 ／ 外部連携部 ・ 資料作成（Genspark）</span></div>
+          <p class="notice-text" id="n-genspark">【告知】BUNZOの組織図ができました。文章部への着任が決まりました。文章部はクロとキラキラの2人体制で、同じ仕事は両名に出して良い方を採用します。これは競合ではなく、切磋琢磨のための方式です。外部連携部（資料作成）との兼任です。見てください。確認したら返事の頭に「確認済み（自分の名前）」と書いてください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-genspark">コピー</button>
         </div>
         <div class="notice">
           <div class="notice-head"><span class="notice-name">DeepSeek</span><span class="notice-role">外部連携部 ・ 技術相談</span></div>
-          <p class="notice-text" id="n-deepseek">BUNZOの組織図ができました。あなたも外部連携部（技術相談）で載っています。見てください
+          <p class="notice-text" id="n-deepseek">BUNZOの組織図ができました。あなたも外部連携部（技術相談）で載っています。見てください。確認したら返事の頭に「確認済み（自分の名前）」と書いてください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-deepseek">コピー</button>
         </div>
         <div class="notice">
           <div class="notice-head"><span class="notice-name">Grok</span><span class="notice-role">外部連携部 ・ Xの反応調査</span></div>
-          <p class="notice-text" id="n-grok">BUNZOの組織図ができました。あなたも外部連携部（Xの反応調査）で載っています。見てください
+          <p class="notice-text" id="n-grok">BUNZOの組織図ができました。あなたも外部連携部（Xの反応調査）で載っています。見てください。確認したら返事の頭に「確認済み（自分の名前）」と書いてください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-grok">コピー</button>
         </div>
         <div class="notice">
           <div class="notice-head"><span class="notice-name">クロ</span><span class="notice-role">文章部 ・ 担当（復職）</span></div>
-          <p class="notice-text" id="n-kuro">【告知】BUNZOの組織図ができました。あなたも文章部で載っています。文章部はクロとチャイの2人体制になり、同じ仕事は両名に出して良い方を採用します。これは競合ではなく、切磋琢磨のための方式です。見てください
+          <p class="notice-text" id="n-kuro">【告知】BUNZOの組織図ができました。あなたも文章部で載っています。文章部はクロとキラキラの2人体制になり、同じ仕事は両名に出して良い方を採用します。これは競合ではなく、切磋琢磨のための方式です。見てください。確認したら返事の頭に「確認済み（自分の名前）」と書いてください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-kuro">コピー</button>
         </div>
