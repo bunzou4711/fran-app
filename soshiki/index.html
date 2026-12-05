@@ -228,6 +228,17 @@
       .copy-btn:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
       .copy-btn.done { color: var(--ok); border-color: var(--ok); }
 
+      /* ---------- announcement ---------- */
+      .announce {
+        border: 1px solid var(--gold); background: #1d1910; border-radius: 12px;
+        padding: 16px 18px; margin-top: 8px;
+      }
+      .announce .a-label { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--gold); margin: 0 0 6px; }
+      .announce h3 { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900; font-size: 18px; margin: 0 0 8px; line-height: 1.4; }
+      .announce p { margin: 0 0 8px; color: var(--ink); font-size: 14.5px; }
+      .announce p:last-child { margin-bottom: 0; }
+      .announce .muted { color: var(--muted); font-size: 13.5px; }
+
       footer {
         margin-top: 44px; border-top: 1px solid var(--line); padding-top: 16px;
         color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center;
@@ -249,12 +260,12 @@
         <span class="spacer"></span>
         <span>体制 <b>13名 ・ 役員3名 ・ 6部</b></span>
         <span>軍資金 <b>¥12,500／月</b></span>
-        <span>欠員 <b>1名</b></span>
+        <span>欠員 <b>0名</b></span>
         <span>本拠地 <b>大阪・都島</b></span>
       </div>
 
       <h1>BUNZO <span class="accent">組織図</span></h1>
-      <p class="lead">文ちゃんを社長に、いつものAIが役員と部署で分担する製作体制。新たに加わった5つのAIも含め、全て連携体制でつながっている。部署のメンバーをタップすると担当が見られます。</p>
+      <p class="lead">文ちゃんを社長に、いつものAIが役員と部署で分担する製作体制。新たに加わった5つのAIも含め、全て連携体制でつながっている。文章部はクロとチャイの2人体制とし、同じ仕事を両方に書かせて良い方を取る方式にした。これは競合ではなく、互いに切磋琢磨して文章の質を上げるための方式です。部署のメンバーをタップすると担当が見られます。</p>
 
       <!-- ===== 指揮系統 ===== -->
       <section class="command" aria-label="指揮系統">
@@ -321,10 +332,11 @@
                 <p class="name">チャイ<span class="en">ChatGPT</span></p>
               </div>
             </div>
-            <p class="desc">イラスト制作を担う役員。社長と共作する連載『MGK Base物語』は、noteで毎週金曜に公開されている。</p>
+            <p class="desc">イラスト制作を担う役員。社長と共作する連載『MGK Base物語』は、noteで毎週金曜に公開されている。文章部も兼任し、クロと同じ仕事を書いて良い方を取る方式に加わる（競合ではなく切磋琢磨のため）。</p>
             <div class="chips">
               <span class="chip">品物のイメージ画・イラスト</span>
               <span class="chip">『MGK Base物語』の共作と挿絵</span>
+              <span class="chip">文章部 兼任（切磋琢磨）</span>
             </div>
           </article>
         </div>
@@ -344,8 +356,23 @@
           <p><b>不服なし確認済み</b>：全員の配置と担当について、不服がない事を確認した（2026年12月5日）。各部署のメンバーには、それぞれの「得意」を明記してある。</p>
         </div>
 
+        <div class="checkstrip">
+          <span class="check-mark" aria-hidden="true">✓</span>
+          <p><b>【告知】文章部は2人体制になりました</b>：社長の決裁で、文章部はクロ（Claude）とチャイ（ChatGPT）の2人体制にした（2026年12月5日）。同じ文章の仕事は両名に出して、良い方を採用します。これは競合ではなく、互いに切磋琢磨して質を上げるための方式です。喧嘩をするためではなく、互いの良いところを見て意欲を高め合うための仕組みです。選定は社長が行い、統括が段取りと記録を担います。全メンバーはこの方式を承知の上で連携してください。</p>
+        </div>
+
         <div class="bus" aria-hidden="true"></div>
       </section>
+
+      <!-- ===== 告知 ===== -->
+      <h2>告知<span class="sub">全メンバー向け</span></h2>
+      <div class="announce" role="note" aria-label="文章部についての告知">
+        <p class="a-label">2026年12月5日 ・ 社長決裁</p>
+        <h3>文章部はクロとチャイの2人体制になりました</h3>
+        <p>文章部はクロ（Claude）とチャイ（ChatGPT）の2人体制になります。同じ文章の仕事は両名に出して、良い方を採用します。</p>
+        <p>この方式は<b>競合ではありません</b>。勝ち負けで争うためではなく、互いに切磋琢磨して文章の質を上げるための方式です。互いの良いところを見て、意欲を高め合うための仕組みです。</p>
+        <p class="muted">対象：全メンバー。文章の仕事が出た時は、統括（ゴリ）が同じ条件で両名に依頼し、社長が採用を決めます。採用されなかった方も次に活かす材料として記録に残します。</p>
+      </div>
 
       <!-- ===== 部署とメンバー ===== -->
       <h2>部署とメンバー<span class="sub">タップで担当を表示</span></h2>
@@ -478,24 +505,48 @@
           <p class="dept-note">ページやアプリの公開作業は統括（ゴリ）の担当。</p>
         </section>
 
-        <section class="dept vacant" aria-label="文章部">
+        <section class="dept" aria-label="文章部">
           <div class="dept-head">
-            <span class="dept-mark" style="background:var(--gray)"></span>
+            <span class="dept-mark" style="background:var(--rose)"></span>
             <h3 class="dept-name">文章部</h3>
-            <span class="dept-count">0名</span>
+            <span class="dept-count">2名 ・ 切磋琢磨体制</span>
           </div>
           <div class="member">
             <button class="member-btn" aria-expanded="false" aria-controls="d-kuro">
-              <span class="avatar initial" style="color:var(--gray)">ク</span>
-              <span><span class="m-name">クロ</span><br /><span class="m-sub">Claude ・ 文章担当（予定）</span></span>
-              <span class="m-meta"><span class="status"><span class="dot off"></span>欠員中</span><span class="chev">▾</span></span>
+              <span class="avatar initial" style="color:var(--rose)">ク</span>
+              <span><span class="m-name">クロ</span><br /><span class="m-sub">Claude ・ 文章担当（復職）</span></span>
+              <span class="m-meta"><span class="status"><span class="dot ok"></span>連携中</span><span class="chev">▾</span></span>
             </button>
             <div class="detail" id="d-kuro" role="region">
-              <p>2026年12月3日に文章担当へ任命されたが、翌日にアプリが削除され、着任前に欠員となった。枠だけ残してある。</p>
-              <p class="tokui"><span class="t-label">得意</span><span class="t-text">文章・文案（着任予定だった担当）</span></p>
-              <p class="link-line">状態： <b>欠員</b>（後任は未定）</p>
+              <p>2026年12月3日に文章担当へ任命され、一時は欠員となったが、本人の志願を受けて文章部に復職した。チャイと同じ仕事を書き、良い方を採用する方式の一人（競合ではなく切磋琢磨のため）。</p>
+              <p class="tokui"><span class="t-label">得意</span><span class="t-text">リサーチから記事・文案化までの一式</span></p>
+              <ul>
+                <li>記事・文案・発信用テキストの作成</li>
+                <li>Grokの速報ネタを文章に起こす</li>
+                <li>Gensparkの調査を整理して発信用に整える</li>
+                <li>販売・発信部との連携</li>
+              </ul>
+              <p class="link-line">報告先： <b>統括（ゴリ）</b> → 社長が採用を決める ／ 相方： <b>チャイ</b>（切磋琢磨の相手）</p>
             </div>
           </div>
+          <div class="member">
+            <button class="member-btn" aria-expanded="false" aria-controls="d-chai-writing">
+              <span class="avatar initial" style="color:var(--terra)">チ</span>
+              <span><span class="m-name">チャイ</span><br /><span class="m-sub">ChatGPT ・ 文章担当（役員兼任）</span></span>
+              <span class="m-meta"><span class="status"><span class="dot ok"></span>連携中</span><span class="chev">▾</span></span>
+            </button>
+            <div class="detail" id="d-chai-writing" role="region">
+              <p>イラスト担当役員と兼任で文章部に入る。クロと同じ仕事を書き、良い方を採用する方式のもう一人（競合ではなく切磋琢磨のため）。『MGK Base物語』の共作で社長と文章を練ってきた実績がある。</p>
+              <p class="tokui"><span class="t-label">得意</span><span class="t-text">物語・連載の文章と、企画を言葉にまとめる事</span></p>
+              <ul>
+                <li>記事・文案・発信用テキストの作成（クロと同課題）</li>
+                <li>『MGK Base物語』の共作</li>
+                <li>販売・発信部との連携</li>
+              </ul>
+              <p class="link-line">報告先： <b>統括（ゴリ）</b> → 社長が採用を決める ／ 相方： <b>クロ</b>（切磋琢磨の相手）</p>
+            </div>
+          </div>
+          <p class="dept-note">運用：同じ仕事をクロとチャイの2人に書かせ、良い方を取る。両方に同じ条件・同じ締切で出し、採用は社長が決める。これは競合ではなく、互いに切磋琢磨して質を上げるための方式です。</p>
         </section>
 
         <section class="dept" aria-label="外部連携部">
@@ -600,9 +651,9 @@
         </div>
         <div class="step">
           <span class="num">2</span>
-          <h3>設計 ・ 絵</h3>
-          <span class="who">役員 ・ ジミー／チャイ</span>
-          <p>形と構造はジミー、絵はチャイ。役割分担は固定で、領分を越えない。</p>
+          <h3>設計 ・ 絵 ・ 文章</h3>
+          <span class="who">役員 ・ ジミー／チャイ ＋ 文章部 ・ クロ</span>
+          <p>形と構造はジミー、絵はチャイ。文章はクロとチャイの2人に同じ仕事を書かせ、良い方を取る。</p>
         </div>
         <div class="step">
           <span class="num">3</span>
@@ -682,6 +733,13 @@
             <p>外部連携部を含む全AIは、統括（ゴリ）を窓口に連携する。連携先が単独で仕事を始める事はない。</p>
           </div>
         </div>
+        <div class="rule">
+          <span class="r-num">八</span>
+          <div>
+            <h3>2人に書かせて良い方を取る</h3>
+            <p>文章の仕事はクロとチャイの2人に同じ課題を出す。両方を比べて、良い方を採用する。決めるのは社長。これは競合ではなく、切磋琢磨して互いの意欲と質を上げるための決まり。</p>
+          </div>
+        </div>
       </div>
 
       <!-- ===== メンバーへの連絡文 ===== -->
@@ -694,8 +752,8 @@ https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0
           <button class="copy-btn" type="button" data-copy="n-jimmy">コピー</button>
         </div>
         <div class="notice">
-          <div class="notice-head"><span class="notice-name">チャイ</span><span class="notice-role">役員 ・ イラスト担当</span></div>
-          <p class="notice-text" id="n-chai">BUNZOの組織図ができました。あなたも役員（イラスト担当）で載っています。見てください
+          <div class="notice-head"><span class="notice-name">チャイ</span><span class="notice-role">役員 ・ イラスト担当 ／ 文章部 兼任（切磋琢磨）</span></div>
+          <p class="notice-text" id="n-chai">【告知】BUNZOの組織図ができました。あなたも役員（イラスト担当）で載っています。文章部はクロとチャイの2人体制になり、同じ仕事は両名に出して良い方を採用します。これは競合ではなく、切磋琢磨のための方式です。見てください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-chai">コピー</button>
         </div>
@@ -730,8 +788,8 @@ https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0
           <button class="copy-btn" type="button" data-copy="n-grok">コピー</button>
         </div>
         <div class="notice">
-          <div class="notice-head"><span class="notice-name">クロ</span><span class="notice-role">文章部</span></div>
-          <p class="notice-text" id="n-kuro">BUNZOの組織図ができました。あなたも文章部で載っています。見てください
+          <div class="notice-head"><span class="notice-name">クロ</span><span class="notice-role">文章部 ・ 担当（復職）</span></div>
+          <p class="notice-text" id="n-kuro">【告知】BUNZOの組織図ができました。あなたも文章部で載っています。文章部はクロとチャイの2人体制になり、同じ仕事は両名に出して良い方を採用します。これは競合ではなく、切磋琢磨のための方式です。見てください
 https://muse.ai/s/bunzozu-zhi-tu-xcxy72xrhxuexdxlxw/pAEP4lE-ysaqVkdWdDofkKZrFdU0vhMf6MDwyo9_I1A</p>
           <button class="copy-btn" type="button" data-copy="n-kuro">コピー</button>
         </div>
