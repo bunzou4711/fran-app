@@ -238,6 +238,11 @@
       .announce p { margin: 0 0 8px; color: var(--ink); font-size: 14.5px; }
       .announce p:last-child { margin-bottom: 0; }
       .announce .muted { color: var(--muted); font-size: 13.5px; }
+      .announce ul { margin: 0 0 8px; padding-left: 1.3em; }
+      .announce li { margin: 3px 0; font-size: 14.5px; }
+      .announce + .announce { margin-top: 14px; }
+      .board-note { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.7; }
+      .board-note b { color: var(--ink); }
 
       /* ---------- confirmation board ---------- */
       .confirm-note {
@@ -408,8 +413,23 @@
         <div class="bus" aria-hidden="true"></div>
       </section>
 
-      <!-- ===== 告知 ===== -->
-      <h2>告知<span class="sub">全メンバー向け</span></h2>
+      <!-- ===== 告知板 ===== -->
+      <h2>告知板<span class="sub">仕事の依頼と全メンバー向けのお知らせ</span></h2>
+      <p class="board-note">仕事の依頼は、この<b>告知板</b>に貼ります。各メンバーはページを見て、<b>自分の宛の依頼</b>を確認してください。依頼は統括（ゴリ）がここに貼り、確認の返事は統括が引き取って記録します。</p>
+      <div class="announce" role="note" aria-label="ジミー宛の設計依頼">
+        <p class="a-label">2026年12月5日 ・ 宛先：ジミー（設計担当役員）・ 統括（ゴリ）より</p>
+        <h3>設計依頼（統括・ゴリからジミーへ）：A1 miniカバーに貼るゴリラ単体の設計</h3>
+        <p>A1 miniカバーのバーストに貼る、ゴリラ単体の設計をお願いします。</p>
+        <p><b>条件</b></p>
+        <ul>
+          <li>大きさは幅30mm、たて約24.5mmに収まる後ろ姿のゴリラ（頭に両手を当てて座るポーズ）</li>
+          <li>作り方は「肉盛り」です。土台の輪郭の上に、頭・手・肩・背中・お尻を大きな塊で盛って形にします</li>
+          <li>写真の陰影を浮き彫りにする方法は、この大きさでは潰れて読めなかったのでやめました</li>
+          <li>細かい毛並みは不要です。大きな面と塊で、遠目でもゴリラと分かる形にしてください</li>
+          <li>どの部分を高く盛るか、低いままにするかも絵で示してください</li>
+        </ul>
+        <p class="muted">よろしくお願いします。</p>
+      </div>
       <div class="announce" role="note" aria-label="文章部についての告知">
         <p class="a-label">2026年12月5日 ・ 社長決裁</p>
         <h3>文章部はクロとキラキラの2人体制になりました</h3>
